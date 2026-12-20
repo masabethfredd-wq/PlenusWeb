@@ -1502,6 +1502,15 @@ img {
 
 /* Ajustes para pantallas pequeñas */
 @media screen and (max-width: 768px) {
+    .main {
+        overflow-x: clip;
+    }
+
+    .nav-list {
+        height: 100vh;
+        overflow-y: auto;
+    }
+
     .home {
         min-height: 100vh;
         height: auto;
