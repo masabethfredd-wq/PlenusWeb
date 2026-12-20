@@ -987,7 +987,7 @@ img {
         gap: 2rem;
     }
 
-    .nav-menu.show-menu .nav-list {
+    .nav.show-menu .nav-list {
         right: 0;
     }
 
