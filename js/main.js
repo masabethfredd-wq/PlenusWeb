@@ -1,27 +1,34 @@
 /* ==================== MENU SHOW Y HIDDEN ==================== */
 const navToggle = document.getElementById('nav-toggle'),
-    navMenu = document.querySelector('.nav-list'),
-    navClose = document.getElementById('nav-close')
+    navMenu = document.getElementById('nav-menu'),
+    navClose = document.getElementById('nav-close');
 
-/* Validate if constant exists */
-if (navToggle) {
+function setMenuOpen(isOpen) {
+    navMenu.classList.toggle('show-menu', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+}
+
+if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.toggle('show-menu')
-        // Simple class toggle strategy for mobile menu
-        navMenu.style.right = navMenu.style.right === '0px' ? '-100%' : '0px';
-    })
-}
+        setMenuOpen(!navMenu.classList.contains('show-menu'));
+    });
 
-/* ==================== REMOVE MENU MOBILE ==================== */
-const navLink = document.querySelectorAll('.nav-link')
+    navClose?.addEventListener('click', () => {
+        setMenuOpen(false);
+        navToggle.focus();
+    });
 
-function linkAction() {
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    // Resetting the inline style we set above
-    document.querySelector('.nav-list').style.right = '-100%';
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navMenu.classList.contains('show-menu')) {
+            setMenuOpen(false);
+            navToggle.focus();
+        }
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
 }
-navLink.forEach(n => n.addEventListener('click', linkAction))
 
 /* ==================== CHANGE BACKGROUND HEADER ==================== */
 function scrollHeader() {

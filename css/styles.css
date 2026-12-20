@@ -1511,6 +1511,24 @@ img {
         overflow-y: auto;
     }
 
+    .nav-toggle,
+    .nav-close {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .nav.show-menu .nav-close {
+        display: block;
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 1001;
+        color: var(--title-color);
+        font-size: 2rem;
+        line-height: 1;
+    }
+
     .home {
         min-height: 100vh;
         height: auto;
